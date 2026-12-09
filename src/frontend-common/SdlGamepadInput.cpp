@@ -64,6 +64,10 @@ bool SdlGamepadInput::open(std::string* error)
     SDL_SetHint(SDL_HINT_JOYSTICK_ALLOW_BACKGROUND_EVENTS, "1");
     // Controles da Nintendo seguem a posição dos botões
     SDL_SetHint(SDL_HINT_GAMECONTROLLER_USE_BUTTON_LABELS, "0");
+    // Windows: o estado dos controles chega como mensagens (Raw Input) a uma janela oculta
+    // do SDL, que só o laço de vídeo do SDL processa. Sem vídeo do SDL, uma thread
+    // própria precisa processá-las, senão os botões nunca saem do zero
+    SDL_SetHint(SDL_HINT_JOYSTICK_THREAD, "1");
 
     if (SDL_InitSubSystem(SDL_INIT_GAMECONTROLLER) != 0)
     {
